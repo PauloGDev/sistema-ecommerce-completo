@@ -40,3 +40,7 @@ export function createOrder(items) {
     }),
   });
 }
+
+export function fetchDashboard() {
+  return request("/api/dashboard");
+}

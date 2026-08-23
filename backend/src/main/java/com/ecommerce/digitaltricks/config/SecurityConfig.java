@@ -34,6 +34,7 @@ public class SecurityConfig {
                         .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/checkout/orders").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/dashboard").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/produtos/**", "/api/categorias/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/produtos/**", "/api/categorias/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/produtos/**", "/api/categorias/**").hasRole("ADMIN")

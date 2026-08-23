@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -97,5 +98,29 @@ class LocalOrderControllerIntegrationTests {
                                 """))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").isNotEmpty());
+    }
+
+    @Test
+    void dashboardConsolidaCatalogoEPedidos() throws Exception {
+        Produto product = produtoRepository.findBySlug("dior-sauvage-edp").orElseThrow();
+        Variacao variation = product.getVariacoes().stream()
+                .filter(item -> item.getNome().equals("2 mL"))
+                .findFirst()
+                .orElseThrow();
+
+        mockMvc.perform(post("/api/checkout/orders")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"items":[{"productId":%d,"variationId":%d,"quantity":1}]}
+                                """.formatted(product.getId(), variation.getId())))
+                .andExpect(status().isCreated());
+
+        mockMvc.perform(get("/api/dashboard"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.summary.activeProducts").value(9))
+                .andExpect(jsonPath("$.summary.totalOrders").value(1))
+                .andExpect(jsonPath("$.summary.revenue").value(45.0))
+                .andExpect(jsonPath("$.products.length()").value(9))
+                .andExpect(jsonPath("$.recentOrders[0].orderNumber").isNotEmpty());
     }
 }

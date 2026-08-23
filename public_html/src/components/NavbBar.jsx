@@ -8,6 +8,7 @@ const links = [
   { to: "/", label: "Início" },
   { to: "/produtos", label: "Produtos" },
   { to: "/sobre", label: "Sobre" },
+  { to: "/dashboard", label: "Dashboard" },
 ];
 
 const Navbar = () => {

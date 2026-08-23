@@ -4,6 +4,8 @@ Ecommerce full-stack de perfumes importados fracionados, desenvolvido como proje
 
 ![Página inicial da Sublime](docs/sublime-home.png)
 
+![Dashboard administrativo da Sublime](docs/sublime-dashboard.png)
+
 ## Principais funcionalidades
 
 - Catálogo carregado por API, com pesquisa, categorias e ordenação.
@@ -12,6 +14,7 @@ Ecommerce full-stack de perfumes importados fracionados, desenvolvido como proje
 - Pedido gravado no H2 com preço recalculado pelo backend.
 - Atualização transacional de estoque e quantidade de pedidos.
 - Frete calculado no servidor, gratuito a partir de R$ 250.
+- Dashboard responsivo com indicadores, catálogo, estoque e histórico de pedidos.
 - Interface responsiva, navegação por teclado e redução de movimento.
 - Dados locais recriados automaticamente a cada inicialização.
 
@@ -21,6 +24,7 @@ Ecommerce full-stack de perfumes importados fracionados, desenvolvido como proje
 flowchart LR
     U[Cliente] --> R[React + Vite]
     R -->|GET /api/produtos| S[Spring Boot]
+    R -->|GET /api/dashboard| S
     R -->|POST /api/checkout/orders| S
     S --> J[Spring Data JPA]
     J --> H[(H2 em memória)]
@@ -81,6 +85,7 @@ npm run dev
 Serviços locais:
 
 - Aplicação: `http://localhost:5173`
+- Dashboard: `http://localhost:5173/dashboard`
 - API: `http://localhost:8080/api/produtos?size=100`
 - Console H2: `http://localhost:8080/h2-console`
 - JDBC URL: `jdbc:h2:mem:digitaltricks`
@@ -93,6 +98,7 @@ Serviços locais:
 | --- | --- | --- |
 | GET | `/api/produtos?size=100` | Lista o catálogo ativo |
 | GET | `/api/produtos/slug/{slug}` | Consulta um produto |
+| GET | `/api/dashboard` | Consolida indicadores, estoque e pedidos |
 | POST | `/api/checkout/orders` | Valida e registra um pedido local |
 
 Exemplo de criação de pedido:

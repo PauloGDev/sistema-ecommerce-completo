@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createOrder, fetchProducts } from "./api";
+import { createOrder, fetchDashboard, fetchProducts } from "./api";
 
 function response(body, options = {}) {
   return {
@@ -43,6 +43,19 @@ describe("API do ecommerce", () => {
       method: "POST",
       body: JSON.stringify({ items: [{ productId: 7, variationId: 21, quantity: 2 }] }),
     }));
+  });
+
+  it("carrega os dados consolidados do dashboard", async () => {
+    const dashboard = {
+      summary: { activeProducts: 9, totalOrders: 3, revenue: 199.9 },
+      products: [],
+      recentOrders: [],
+    };
+    const fetchMock = vi.fn().mockResolvedValue(response(dashboard));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(fetchDashboard()).resolves.toEqual(dashboard);
+    expect(fetchMock).toHaveBeenCalledWith("/api/dashboard", expect.any(Object));
   });
 
   it("exibe a mensagem devolvida pelo backend", async () => {
