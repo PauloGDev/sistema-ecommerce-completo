@@ -1,0 +1,9 @@
+{
+  "name": "Sublime Perfumes Fracionados",
+  "short_name": "Sublime",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#030712",
+  "theme_color": "#111827"
+}

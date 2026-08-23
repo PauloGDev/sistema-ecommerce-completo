@@ -1,0 +1,22 @@
+# Frontend
+public_html/node_modules/
+public_html/dist/
+public_html/.vite/
+public_html/.env
+
+# Backend
+backend/.gradle/
+backend/build/
+backend/.idea/
+backend/data/
+*.class
+
+# Execucao local
+.local-pids.json
+.local-logs/
+
+# Sistema e IDE
+.DS_Store
+Thumbs.db
+.vscode/
+*.iml
